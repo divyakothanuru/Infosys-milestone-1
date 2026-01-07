@@ -1,0 +1,56 @@
+Cell 1: Import Library
+import pandas as pd
+
+Cell 2: Create Sample Product Dataset
+products = pd.DataFrame({
+    "product_id": ["P1", "P2", "P3", "P4", "P5"],
+    "product_name": [
+        "Wireless Mouse",
+        "Mechanical Keyboard",
+        "Running Shoes",
+        "Cotton T-Shirt",
+        "Water Bottle"
+    ],
+    "category": ["Electronics", "Electronics", "Fashion", "Fashion", "Home"],
+    "price": [799, 2499, 1999, 599, 399]
+})
+
+products
+
+Cell 3: Create Sample User Interaction Dataset
+interactions = pd.DataFrame({
+    "user_id": ["U1","U1","U1","U2","U2","U3","U3","U3","U4","U4"],
+    "product_id": ["P1","P2","P3","P2","P4","P1","P3","P5","P2","P5"],
+    "interaction": [1,1,1,1,1,1,1,1,1,1]
+})
+
+interactions
+
+Cell 4: Data Cleaning
+# Remove duplicates
+products.drop_duplicates(inplace=True)
+interactions.drop_duplicates(inplace=True)
+
+# Check missing values
+print(products.isnull().sum())
+print(interactions.isnull().sum())
+
+Cell 5: Validate Product IDs
+interactions = interactions[
+    interactions["product_id"].isin(products["product_id"])
+]
+
+Cell 6: Create User–Item Interaction Matrix
+user_item_matrix = interactions.pivot_table(
+    index="user_id",
+    columns="product_id",
+    values="interaction",
+    fill_value=0
+)
+
+user_item_matrix
+
+Cell 7: Save Files (For GitHub Upload)
+products.to_csv("products.csv", index=False)
+interactions.to_csv("user_interactions.csv", index=False)
+user_item_matrix.to_csv("user_item_matrix.csv")
