@@ -1,0 +1,76 @@
+1. Dataset Design
+Dataset 1: products.csv
+
+product_id,product_name,category,price
+P1,Wireless Mouse,Electronics,799
+P2,Mechanical Keyboard,Electronics,2499
+P3,Running Shoes,Fashion,1999
+P4,Cotton T-Shirt,Fashion,599
+P5,Water Bottle,Home,399
+
+Dataset 2:user_interactions.csv
+
+user_id,product_id,interaction
+U1,P1,1
+U1,P2,1
+U1,P3,1
+U2,P2,1
+U2,P4,1
+U3,P1,1
+U3,P3,1
+U3,P5,1
+U4,P2,1
+U4,P5,1
+
+2. code
+AI-Recommendation-System/
+│
+├── data/
+│   ├── products.csv
+│   ├── user_interactions.csv
+│
+├── notebooks/
+│   ├── milestone1_data_preparation.ipynb
+│
+├── README.md
+
+3. Python Code for Milestone 1
+  Step 1: Import Libraries
+import pandas as pd
+  Step 2: Load Datasets
+products = pd.read_csv("../data/products.csv")
+interactions = pd.read_csv("../data/user_interactions.csv")
+  Step 3: Inspect Data
+print(products.head())
+print(interactions.head())
+
+ Step 4: Handle Data Inconsistencies
+print(products.isnull().sum())
+print(interactions.isnull().sum())
+
+Step 5: Validate Product IDs
+interactions = interactions[interactions['product_id'].isin(products['product_id'])]
+
+4.Build User–Item Interaction Matrix
+
+user_item_matrix = interactions.pivot_table(
+    index='user_id',
+    columns='product_id',
+    values='interaction',
+    fill_value=0
+)
+products.to_csv("../data/clean_products.csv", index=False)
+interactions.to_csv("../data/clean_interactions.csv", index=False)
+user_item_matrix.to_csv("../data/user_item_matrix.csv")
+
+-->View the Matrix
+print(user_item_matrix)
+
+Sample Output:
+product_id  P1  P2  P3  P4  P5
+user_id                      
+U1           1   1   1   0   0
+U2           0   1   0   1   0
+U3           1   0   1   0   1
+U4           0   1   0   0   1
+
